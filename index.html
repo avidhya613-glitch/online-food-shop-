@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Food Shop</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f8f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #ff6347;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .container {
+            display: flex;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        .foods {
+            flex: 3;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .food {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .food h3 {
+            margin: 10px 0;
+        }
+
+        .food button {
+            background: #ff6347;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .food button:hover {
+            background: #e5533d;
+        }
+
+        .cart {
+            flex: 1;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .cart h2 {
+            text-align: center;
+        }
+
+        .cart ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .cart li {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+        }
+
+        .total {
+            font-weight: bold;
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🍕 Online Food Shop</h1>
+</header>
+
+<div class="container">
+    <!-- Food Items -->
+    <div class="foods">
+        <div class="food">
+            <h3>Burger</h3>
+            <p>$5</p>
+            <button onclick="addToCart('Burger', 5)">Add to Cart</button>
+        </div>
+
+        <div class="food">
+            <h3>Pizza</h3>
+            <p>$8</p>
+            <button onclick="addToCart('Pizza', 8)">Add to Cart</button>
+        </div>
+
+        <div class="food">
+            <h3>Pasta</h3>
+            <p>$6</p>
+            <button onclick="addToCart('Pasta', 6)">Add to Cart</button>
+        </div>
+
+        <div class="food">
+            <h3>Sandwich</h3>
+            <p>$4</p>
+            <button onclick="addToCart('Sandwich', 4)">Add to Cart</button>
+        </div>
+    </div>
+
+    <!-- Cart -->
+    <div class="cart">
+        <h2>🛒 Cart</h2>
+        <ul id="cartItems"></ul>
+        <p class="total">Total: $<span id="total">0</span></p>
+    </div>
+</div>
+
+<script>
+    let total = 0;
+
+    function addToCart(name, price) {
+        const cartItems = document.getElementById("cartItems");
+        const li = document.createElement("li");
+        li.innerHTML = `${name} <span>$${price}</span>`;
+        cartItems.appendChild(li);
+
+        total += price;
+        document.getElementById("total").innerText = total;
+    }
+</script>
+
+</body>
+</html>
